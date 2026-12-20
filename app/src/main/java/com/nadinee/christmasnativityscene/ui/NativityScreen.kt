@@ -160,7 +160,7 @@ fun NativityScreen(modifier: Modifier = Modifier) {
         label = "hintOffsetY",
     )
 
-    val starYRatio = if (mode == SceneMode.Realistic) 0.112f else 0.15f
+    val starYRatio = if (mode == SceneMode.Realistic) 0.10f else 0.15f
 
     Box(
         modifier = modifier

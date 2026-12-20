@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Day 24: Christmas Nativity Scene</string>
+    <string name="header_title">Day 24 · Nativity</string>
+    <string name="mode_illustrated">Illustrated</string>
+    <string name="mode_realistic">Realistic</string>
+    <string name="greeting_message">May the light of Christmas fill your heart with peace and hope.</string>
+    <string name="tap_hint">Tap the Star of Bethlehem</string>
+    <string name="star_cd">Star of Bethlehem — tap to reveal Christmas greeting</string>
+    <string name="mute_cd">Mute starlight chime</string>
+    <string name="unmute_cd">Unmute starlight chime</string>
+    <string name="realistic_image_cd">Realistic Christmas Nativity scene under a starry night sky with the Star of Bethlehem</string>
+</resources>

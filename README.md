@@ -1,6 +1,14 @@
 # Christmas Nativity Scene (Android)
 
+![Christmas Nativity Scene Banner](docs/screenshots/banner.png)
+
 Интерактивное рождественское приложение на **Kotlin + Jetpack Compose**, воссоздающее сцену Рождества под звёздным небом с Вифлеемской звездой.
+
+## Скриншоты
+
+|                                               Illustrated                                               | Realistic | Иллюстрация фона (Realistic) |
+|:-------------------------------------------------------------------------------------------------------:| :---: | :---: |
+| <img src="docs/screenshots/screenshot-illustrated.png" alt="Illustrated mode screenshot" width="240" /> | <img src="docs/screenshots/screenshot-realistic.png" alt="Realistic mode screenshot" width="240" /> | <img src="docs/screenshots/realistic-artwork.jpg" alt="Realistic Nativity scene artwork" width="240" /> |
 
 ## Параметры проекта
 

@@ -1,65 +1,89 @@
-# Christmas Nativity Scene (Android)
+# Day 25: Merry Christmas
 
-Интерактивное рождественское приложение на **Kotlin + Jetpack Compose**, воссоздающее сцену Рождества под звёздным небом с Вифлеемской звездой.
-
-## Параметры проекта
-
-- **Package / applicationId:** `com.nadinee.christmasnativityscene`
-- **IDE:** Android Studio Narwhal 3 Feature Drop (2025.1.3)
-- **AGP / Gradle:** `8.13.0` / `8.13`
-- **Kotlin:** `2.1.20` (K2 Compose Compiler)
-- **Compose BOM:** `2025.08.00` (Material 3, `material-icons-extended`)
-- **SDK:** `minSdk = 24`, `compileSdk = 36`, `targetSdk = 36`
-- **Java target:** `11`
-- **Офлайн-режим:** разрешение `INTERNET` не требуется — фон **Realistic** и звук встроены локально.
+Интерактивная рождественская открытка на **Kotlin + Jetpack Compose** с ночным небом, мерцающими звёздами, золотой пыльцой, еловыми ветками с гирляндами и фейерверками по нажатию.
 
 ## Возможности
 
-- Переключение между **Illustrated** (`IllustratedNativityCanvas` на Compose `Canvas`) и **Realistic** (`RealisticNativityView` с локальным `drawable-nodpi/nativity_realistic_scene.jpg`).
-- Интерактивная Вифлеемская звезда с пульсирующим свечением, разлётом золотых искр (`SkyParticlesCanvas`) и плавным появлением поздравления.
-- Колокольный перезвон на `AudioTrack` (`CelestialChimePlayer`) с сохранением настроек режима и звука в `SharedPreferences`.
-- Адаптивная векторная иконка приложения (`ic_launcher_background.xml`, `ic_launcher_foreground.xml`, `mipmap-anydpi-v26/`) и иконки для плотностей `mdpi`–`xxxhdpi`.
-- Поддержка edge-to-edge, TalkBack (`contentDescription` / `stateDescription`) и системного режима уменьшенной анимации.
+- Ночное небо с радиальным градиентом, мерцающими звёздами и дрейфующей золотой пыльцой.
+- Автоматические салюты в верхней части и по краям экрана (центральный текст остаётся читаемым).
+- Запуск фейерверков по тапу в любую точку экрана с лёгким тактильным откликом.
+- Импульс золотого свечения заголовка «MERRY CHRISTMAS» при каждом нажатии.
+- Еловые ветки по четырём углам экрана с покачивающимися ёлочными игрушками и мерцающими огоньками гирлянды.
+- Плавная анимация появления элементов при открытии приложения.
+- Полноэкранный режим **edge-to-edge** и адаптивная вёрстка для телефонов и планшетов.
+- Загружаемые шрифты **Playfair Display** и **Raleway** через Google Fonts.
+
+## Стек и требования
+
+- **Пакет:** `com.nadinee.merrychristmas`
+- **IDE:** Android Studio Narwhal 3 Feature Drop (`2025.1.3`)
+- **AGP:** `8.13.0`
+- **Gradle:** `8.13`
+- **Kotlin:** `2.2.0` (K2 mode)
+- **JDK:** `21`
+- **SDK:** `minSdk = 26`, `targetSdk = 36`, `compileSdk = 36`
+- **UI:** Jetpack Compose (BOM `2025.08.00`), Material 3, Compose Canvas
+
+## Структура проекта
+
+```text
+app/
+├── build.gradle.kts
+├── proguard-rules.pro
+└── src/main/
+    ├── AndroidManifest.xml
+    ├── java/com/nadinee/merrychristmas/
+    │   ├── MainActivity.kt                  # Точка входа, edge-to-edge
+    │   └── ui/
+    │       ├── components/
+    │       │   ├── FirPerimeter.kt          # Еловые ветки, гирлянды и игрушки
+    │       │   └── FireworksCanvas.kt       # Небо, звёзды, пыльца и салюты
+    │       ├── screens/
+    │       │   └── MerryChristmasScreen.kt  # Основной экран открытки
+    │       └── theme/
+    │           ├── Color.kt                 # Цветовая палитра
+    │           ├── Theme.kt                 # Тёмная тема Material 3
+    │           └── Type.kt                  # Типографика (Playfair Display, Raleway)
+    └── res/
+        ├── drawable/                        # Фон и передний план иконки
+        ├── mipmap-anydpi-v26/               # Адаптивная иконка приложения
+        └── values/                          # strings.xml, themes.xml, font_certs.xml
+gradle/
+├── libs.versions.toml
+└── wrapper/gradle-wrapper.properties
+build.gradle.kts
+gradle.properties
+settings.gradle.kts
+```
 
 ## Запуск
 
-1. Откройте эту папку (`android/`) в Android Studio (**File → Open**).
-2. Выполните **Sync Project with Gradle Files**.
-3. Нажмите **Run** на эмуляторе или устройстве с Android 7.0 (API 24) и выше.
+1. Откройте проект в **Android Studio Narwhal 3 Feature Drop (2025.1.3)** или новее.
+2. Дождитесь выполнения **Gradle Sync**.
+3. Выберите устройство или эмулятор (`API 26+`) и нажмите **Run**.
 
-## Структура
+### Если переносите файлы в другой проект
 
-```text
-app/src/main/
-├── AndroidManifest.xml
-├── java/com/nadinee/christmasnativityscene/
-│   ├── MainActivity.kt
-│   ├── audio/CelestialChimePlayer.kt
-│   └── ui/
-│       ├── NativityScreen.kt
-│       ├── components/
-│       │   ├── IllustratedNativityCanvas.kt
-│       │   ├── RealisticNativityView.kt
-│       │   └── SkyParticlesCanvas.kt
-│       └── theme/
-│           ├── Color.kt
-│           ├── Theme.kt
-│           └── Type.kt
-└── res/
-    ├── drawable/
-    │   ├── ic_launcher_background.xml
-    │   └── ic_launcher_foreground.xml
-    ├── drawable-nodpi/
-    │   ├── ic_launcher_art.jpg
-    │   └── nativity_realistic_scene.jpg
-    ├── mipmap-anydpi-v26/
-    │   ├── ic_launcher.xml
-    │   └── ic_launcher_round.xml
-    ├── mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/
-    └── values/
-        ├── colors.xml
-        ├── strings.xml
-        └── themes.xml
-```
+Убедитесь, что:
 
-> Если вы переносите файлы в собственный шаблон Android Studio с `JavaVersion.VERSION_11`, добавьте в `app/build.gradle.kts` зависимость `implementation("androidx.compose.material:material-icons-extended")` (зависимость `coil-compose` больше не нужна).
+1. В `app/build.gradle.kts` внутри `dependencies { ... }` (после `implementation(platform(libs.androidx.compose.bom))`) подключены зависимости:
+
+   ```kotlin
+   implementation("androidx.compose.ui:ui-text-google-fonts")
+   implementation("androidx.compose.material:material-icons-extended")
+   ```
+
+2. Файл `res/values/font_certs.xml` скопирован в `app/src/main/res/values/` — он нужен для загрузки шрифтов через Google Fonts.
+
+## Палитра
+
+| Роль | Цвет |
+| --- | --- |
+| Ночное небо (центр) | `#132033` |
+| Ночное небо (основной) | `#061426` |
+| Ночное небо (края) | `#020E21` |
+| Яркое золото | `#FFE088` |
+| Тёплое золото | `#D4AF37` |
+| Звёздный свет (текст) | `#FFEFCC` |
+| Хвоя (тёмная / средняя) | `#093728` / `#244F3D` |
+| Карминный акцент | `#BA172B` |
